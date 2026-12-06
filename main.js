@@ -122,7 +122,7 @@
           onStateChange: e => {
             if (e.data === YT.PlayerState.PLAYING && !vwrap.classList.contains('is-ready')) {
               setTimeout(() => vwrap.classList.add('is-ready'), 400);
-              const note = $('.hero__note'); if (note) note.innerHTML = '<b>SunShifter in the field.</b> Footage: Westhill Innovation.';
+              const note = $('.hero__note'); if (note) { note.innerHTML = '<b>SunShifter in the field.</b> Footage: Westhill Innovation.'; note.hidden = false; }
               // Loop the clip just before its end so YouTube's end screen never shows
               if (END) clipTimer = setInterval(() => {
                 if (player.getCurrentTime() >= END - 0.3) player.seekTo(START, true);

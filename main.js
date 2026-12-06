@@ -95,5 +95,41 @@
     note.textContent = 'Opening your email client with the details filled in.';
   });
 
+  // Hero background video (YouTube embed, muted, looping, cropped past its letterbox)
+  const vwrap = $('.hero__video');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+  if (vwrap && !calm) {
+    const hero = $('.hero');
+    const LETTERBOX = 2.4; // visible picture aspect inside the 16:9 frame
+    const fit = () => {
+      const f = $('iframe', vwrap); if (!f) return;
+      const r = hero.getBoundingClientRect();
+      const w = Math.max(r.width, r.height * LETTERBOX) * 1.04;
+      f.style.width = w + 'px'; f.style.height = (w * 9 / 16) + 'px';
+    };
+    const heroRO = new ResizeObserver(fit); heroRO.observe(hero);
+    window.onYouTubeIframeAPIReady = () => {
+      const id = vwrap.dataset.yt;
+      new YT.Player('ytHero', {
+        videoId: id, 
+        playerVars: { autoplay: 1, mute: 1, controls: 0, loop: 1, playlist: id, playsinline: 1, rel: 0, modestbranding: 1, disablekb: 1, fs: 0, iv_load_policy: 3 },
+        events: {
+          onReady: e => { e.target.mute(); e.target.playVideo(); fit(); },
+          onStateChange: e => {
+            if (e.data === YT.PlayerState.PLAYING && !vwrap.classList.contains('is-ready')) {
+              setTimeout(() => vwrap.classList.add('is-ready'), 400);
+              const note = $('.hero__note'); if (note) note.innerHTML = '<b>SunShifter in the field.</b> Footage: Westhill Innovation.';
+            }
+            if (e.data === YT.PlayerState.ENDED) e.target.seekTo(0);
+          }
+        }
+      });
+    };
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api'; tag.async = true;
+    tag.onerror = () => vwrap.remove(); // image fallback stays
+    document.head.appendChild(tag);
+  }
+
   $('#yr').textContent = new Date().getFullYear();
 })();

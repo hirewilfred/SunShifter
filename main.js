@@ -108,19 +108,27 @@
       f.style.width = w + 'px'; f.style.height = (w * 9 / 16) + 'px';
     };
     const heroRO = new ResizeObserver(fit); heroRO.observe(hero);
+    // Clip window: edit data-start / data-end (seconds) in index.html
+    const START = +vwrap.dataset.start || 0;
+    const END = +vwrap.dataset.end || 0;
+    let clipTimer;
     window.onYouTubeIframeAPIReady = () => {
       const id = vwrap.dataset.yt;
-      new YT.Player('ytHero', {
-        videoId: id, 
-        playerVars: { autoplay: 1, mute: 1, controls: 0, loop: 1, playlist: id, playsinline: 1, rel: 0, modestbranding: 1, disablekb: 1, fs: 0, iv_load_policy: 3 },
+      const player = new YT.Player('ytHero', {
+        videoId: id,
+        playerVars: { autoplay: 1, mute: 1, controls: 0, start: START, ...(END ? { end: END } : { loop: 1, playlist: id }), playsinline: 1, rel: 0, modestbranding: 1, disablekb: 1, fs: 0, iv_load_policy: 3 },
         events: {
           onReady: e => { e.target.mute(); e.target.playVideo(); fit(); },
           onStateChange: e => {
             if (e.data === YT.PlayerState.PLAYING && !vwrap.classList.contains('is-ready')) {
               setTimeout(() => vwrap.classList.add('is-ready'), 400);
               const note = $('.hero__note'); if (note) note.innerHTML = '<b>SunShifter in the field.</b> Footage: Westhill Innovation.';
+              // Loop the clip just before its end so YouTube's end screen never shows
+              if (END) clipTimer = setInterval(() => {
+                if (player.getCurrentTime() >= END - 0.3) player.seekTo(START, true);
+              }, 200);
             }
-            if (e.data === YT.PlayerState.ENDED) e.target.seekTo(0);
+            if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(START, true); e.target.playVideo(); }
           }
         }
       });

@@ -37,6 +37,7 @@
     <nav class="nav" aria-label="Primary">
       <a href="#technology">Technology</a>
       <a href="#applications">Applications</a>
+      <a href="#cart">Solar cart</a>
       <a href="#pathway">Pathway</a>
       <a href="#partners">Partners</a>
     </nav>
@@ -44,7 +45,7 @@
     <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
   </div>
   <div class="drawer" id="drawer">
-    <a href="#technology">Technology</a><a href="#applications">Applications</a><a href="#pathway">Pathway</a><a href="#partners">Partners</a><a href="#contact">Start a conversation</a>
+    <a href="#technology">Technology</a><a href="#applications">Applications</a><a href="#cart">Solar cart</a><a href="#pathway">Pathway</a><a href="#partners">Partners</a><a href="#contact">Start a conversation</a>
   </div>
 </header>
 
@@ -54,6 +55,7 @@
   <a href="#why" data-label="Why"><i></i></a>
   <a href="#technology" data-label="Technology"><i></i></a>
   <a href="#applications" data-label="Applications"><i></i></a>
+  <a href="#cart" data-label="Solar cart"><i></i></a>
   <a href="#pathway" data-label="Pathway"><i></i></a>
   <a href="#partners" data-label="Partners"><i></i></a>
   <a href="#contact" data-label="Contact"><i></i></a>
@@ -221,8 +223,56 @@
       <h3 class="h3 reveal">Range from the sky, not the outlet.</h3>
       <p class="reveal">Systems for specialty vehicles and campus, municipal, and industrial mobility platforms.</p>
       <ul class="chips reveal"><li>Campus and resort</li><li>Municipal</li><li>Industrial sites</li></ul>
+      <a class="link reveal" href="#cart">Meet the solar cart</a>
     </div>
   </article>
+</section>
+
+<!-- SOLAR CART SPOTLIGHT -->
+<section class="cart" id="cart" data-sec>
+  <div class="wrap">
+    <div class="cart__head">
+      <p class="eyebrow reveal">Product spotlight</p>
+      <h2 class="h2 reveal">The SunShifter solar cart.</h2>
+      <p class="lede reveal">A solar canopy that turns every hour in the sun into range. Built for golf courses, resorts, campuses, and municipal fleets that run carts all day and plug them in all night.</p>
+    </div>
+
+    <div class="cart__grid">
+      <figure class="cart__stage reveal">
+        <img src="assets/cart.jpg" alt="Concept rendering: SunShifter golf cart with a solar-panel canopy roof" loading="lazy">
+        <button class="hot" style="--x:52%;--y:12%" data-hot="0" aria-label="Solar canopy"><span>1</span></button>
+        <button class="hot" style="--x:58%;--y:60%" data-hot="1" aria-label="Energy management"><span>2</span></button>
+        <button class="hot" style="--x:38%;--y:68%" data-hot="2" aria-label="Battery integration"><span>3</span></button>
+        <button class="hot" style="--x:23%;--y:78%" data-hot="3" aria-label="Retrofit or factory fit"><span>4</span></button>
+        <figcaption>Concept rendering. Tap a number to explore.</figcaption>
+      </figure>
+
+      <ol class="feats">
+        <li class="feat is-on" data-hot="0"><span>1</span><div><h3>Solar canopy roof</h3><p>Replaces the standard roof with an integrated array that charges whenever the cart sees daylight, parked at the clubhouse or out on the course.</p></div></li>
+        <li class="feat" data-hot="1"><span>2</span><div><h3>Energy management</h3><p>Controls balance solar input, battery state, and drive demand so captured energy goes where the cart needs it.</p></div></li>
+        <li class="feat" data-hot="2"><span>3</span><div><h3>Battery integration</h3><p>Designed to work with the cart's existing pack, topping it up through the day instead of relying only on the overnight plug-in.</p></div></li>
+        <li class="feat" data-hot="3"><span>4</span><div><h3>Retrofit or factory fit</h3><p>A kit for carts already in your fleet, or integration with cart manufacturers for new builds.</p></div></li>
+      </ol>
+    </div>
+
+    <div class="day reveal" aria-label="A day on solar">
+      <svg class="day__arc" viewBox="0 -10 1000 150" aria-hidden="true">
+        <path d="M20 130 Q500 -60 980 130" class="day__path"/>
+        <circle r="14" class="day__sun"><animateMotion dur="9s" repeatCount="indefinite" path="M20 130 Q500 -60 980 130"/></circle>
+      </svg>
+      <ol class="day__stops">
+        <li><b>Morning</b><span>Leaves the barn charged and starts collecting at first light.</span></li>
+        <li><b>Midday</b><span>The canopy tops up the pack between rounds and runs.</span></li>
+        <li><b>Afternoon</b><span>Less mid-day swapping and fewer trips back to the charger.</span></li>
+        <li><b>Evening</b><span>Returns with less to recharge overnight.</span></li>
+      </ol>
+    </div>
+
+    <div class="cart__foot reveal">
+      <ul class="chips"><li>Golf courses</li><li>Resorts and campuses</li><li>Municipal and parks</li><li>Industrial and gated sites</li></ul>
+      <a class="btn btn--dark" href="#contact" data-topic="Fleet pilot" data-msg="Solar cart pilot: number of carts, site type, and location">Plan a cart pilot</a>
+    </div>
+  </div>
 </section>
 
 <!-- PATHWAY -->
@@ -328,7 +378,7 @@
       <p class="ftr__p">SunShifter Technologies is part of Kernohan Industrial Group. Technology and integration for commercial vehicles.</p>
     </div>
     <div class="ftr__cols">
-      <div><h4>Company</h4><a href="#technology">Technology</a><a href="#applications">Applications</a><a href="#pathway">Pathway</a></div>
+      <div><h4>Company</h4><a href="#technology">Technology</a><a href="#applications">Applications</a><a href="#cart">Solar cart</a><a href="#pathway">Pathway</a></div>
       <div><h4>Work with us</h4><a href="#partners">Partners</a><a href="#contact">Start a conversation</a><a href="mailto:info@kiggroup.ca">info@kiggroup.ca</a></div>
     </div>
   </div>

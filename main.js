@@ -56,11 +56,26 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   secs.forEach(s => spy.observe(s));
 
-  // Partner card links preselect the form topic
+  // Links that preselect the form topic (and optionally seed the message)
   $$('[data-topic]').forEach(a => a.addEventListener('click', () => {
     const r = $(`.seg input[value="${a.dataset.topic}"]`);
     if (r) r.checked = true;
+    const msg = $('#form textarea');
+    if (a.dataset.msg && msg && !msg.value.trim()) msg.placeholder = a.dataset.msg;
   }));
+
+  // Solar cart hotspots <-> feature list
+  const hots = $$('.hot'), feats = $$('.feat');
+  const pick = i => {
+    hots.forEach(h => h.classList.toggle('is-on', h.dataset.hot == i));
+    feats.forEach(f => f.classList.toggle('is-on', f.dataset.hot == i));
+  };
+  [...hots, ...feats].forEach(el => {
+    el.addEventListener('click', () => pick(el.dataset.hot));
+    el.addEventListener('mouseenter', () => matchMedia('(hover:hover)').matches && pick(el.dataset.hot));
+  });
+  feats.forEach(f => { f.tabIndex = 0; f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(f.dataset.hot); } }); });
+  pick(0);
 
   // Contact form -> composed email (no backend required)
   const form = $('#form');
